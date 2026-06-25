@@ -1,0 +1,55 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/products', function () {
+
+    $products = [
+        ['id' => 1, 'name' => 'Laptop', 'price' => 50000],
+        ['id' => 2, 'name' => 'Smartphone', 'price' => 25000],
+        ['id' => 3, 'name' => 'Headphones', 'price' => 3000]
+    ];
+
+    return response()->json($products, 200);
+});
+
+Route::get('/products/{id}', function ($id) {
+
+    $products = [
+        ['id' => 1, 'name' => 'Laptop', 'price' => 50000],
+        ['id' => 2, 'name' => 'Smartphone', 'price' => 25000],
+        ['id' => 3, 'name' => 'Headphones', 'price' => 3000]
+    ];
+
+    $product = null;
+
+    foreach ($products as $item) {
+        if ($item['id'] == $id) {
+            $product = $item;
+            break;
+        }
+    }
+
+    if (!$product) {
+        return response()->json([
+            'message' => 'Product not found'
+        ], 404);
+    }
+
+    return response()->json($product, 200);
+});
+
+Route::post('/products', function (Request $request) {
+
+    $newProduct = [
+        'id' => rand(100, 999),
+        'name' => $request->input('name'),
+        'price' => $request->input('price')
+    ];
+
+    return response()->json([
+        'message' => 'Product created successfully',
+        'data' => $newProduct
+    ], 201);
+});
